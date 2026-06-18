@@ -8,7 +8,7 @@ import random
 def train_model(epochs=100):
     print("Cargando datos del dataset...")
     full_dataset = load_data_from_csv("ia2v2/dataset.csv")
-    
+
     output_size = len(SPARE_PARTS)
     model = LSTM(input_size=15, hidden_size=32, output_size=output_size)
     optimizer = AdamOptimizer(model.params, lr=0.01)
