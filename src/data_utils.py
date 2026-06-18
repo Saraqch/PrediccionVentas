@@ -53,8 +53,9 @@ def load_data_from_csv(file_path):
             if part in SPARE_PARTS:
                 month = int(date_str.split('-')[1])
                 raw_data.append((month, part))
-        except:
+        except(ValueError, IndexError):
             continue
+             
             
     if not raw_data:
         raise ValueError("El dataset está vacío o no contiene repuestos válidos.")

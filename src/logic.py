@@ -1,3 +1,5 @@
+import os
+
 from src.models.lstm import LSTM
 from src.losses import cross_entropy_loss, cross_entropy_loss_der
 from src.activations import softmax
@@ -7,8 +9,9 @@ import random
 
 def train_model(epochs=100):
     print("Cargando datos del dataset...")
-    full_dataset = load_data_from_csv("ia2v2/dataset.csv")
-
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    full_dataset = load_data_from_csv(os.path.join(base_dir, "dataset.csv"))
+ 
     output_size = len(SPARE_PARTS)
     model = LSTM(input_size=15, hidden_size=32, output_size=output_size)
     optimizer = AdamOptimizer(model.params, lr=0.01)
